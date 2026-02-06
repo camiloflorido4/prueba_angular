@@ -1,0 +1,17 @@
+<div class="container mt-3 mb-3">
+  <h3 class="text-center mb-4">Eventos CME (Coronal Mass Ejections)</h3>
+
+  <div class="row">
+    <div *ngFor="let event of events" class="col-md-6 mb-3">
+      <div class="card border-dark">
+        <div class="card-body">
+          <h5 class="card-title">{{ event.activityID }}</h5>
+          <p class="card-text"><strong>Fecha:</strong> {{ event.startTime }}</p>
+          <p class="card-text"><strong>Nota:</strong> {{ event.note || 'Sin descripción' }}</p>
+          <!-- Redirecion para un mejor detalle del evento -->
+          <a [href]="event.link" target="_blank" class="btn btn-primary btn-sm">Ver detalles</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
